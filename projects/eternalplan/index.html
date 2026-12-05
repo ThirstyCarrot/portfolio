@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>EternalPlan | Jacob Irish</title>
+  <meta name="description" content="The relational data model behind a wedding budget and cash flow planner.">
+  <link rel="canonical" href="https://jacob.irish/projects/eternalplan/">
+  <meta property="og:title" content="EternalPlan | Jacob Irish">
+  <meta property="og:description" content="The relational data model behind a wedding budget and cash flow planner.">
+  <meta property="og:url" content="https://jacob.irish/projects/eternalplan/">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;800&amp;display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../styles.css">
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap nav-row">
+    <a class="wordmark" href="../../">Jacob Irish</a>
+    <nav aria-label="Main navigation"><a href="../../#projects">Projects</a><a href="../../#contact">Contact</a></nav>
+  </div>
+</header>
+
+<main>
+  <section class="wrap text-hero">
+    <h1>EternalPlan</h1>
+    <p class="lede">A wedding budget planner built around when payments come due.</p>
+    <a class="button" href="https://github.com/ThirstyCarrot/wedding-budget-planner">View repository</a>
+  </section>
+  <section class="project-band">
+    <div class="wrap section-space article-grid case-chapter">
+      <h2>The relational model</h2>
+      <div class="prose">
+        <p>A wedding expense can be paid in several installments. Separating categories, payments, and income makes it possible to check whether cash is available on each due date.</p>
+      </div>
+    </div>
+  </section>
+  <section class="wrap section-space">
+    <h2>Three tables behind a plan</h2>
+    <dl class="schema-tables">
+      <div><dt>Budget categories</dt><dd>Group costs by user and planned allocation.</dd></div>
+      <div><dt>Payment milestones</dt><dd>Link each deposit or installment to a category and due date.</dd></div>
+      <div><dt>Scheduled income</dt><dd>Track expected income by paycheck date.</dd></div>
+    </dl>
+  </section>
+  <section class="contact-band">
+    <div class="wrap section-space article-grid case-chapter">
+      <h2>Which payment falls short?</h2>
+      <div class="prose">
+        <p>The model compares cumulative payments with income available on each due date. That helps show when a deposit may need to move or when more cash needs to be set aside.</p>
+        <button class="quiet-button" id="eternalPlanNotes" type="button" hidden>Read project notes</button>
+      </div>
+    </div>
+  </section>
+</main>
+<footer class="wrap site-footer"><a href="../../#projects">Back to selected work</a><span>Jacob Irish</span></footer>
+<dialog class="modal-dialog" id="projectModal" aria-labelledby="projectModalTitle">
+    <div class="modal-header">
+      <h3 class="modal-title" id="projectModalTitle">EternalPlan Overview</h3>
+      <button type="button" class="modal-close-btn" id="btnCloseProjectModal" aria-label="Close modal">&times;</button>
+    </div>
+    <div class="modal-body" id="projectModalBody">
+      <div>
+        <h4>The Motivation</h4>
+        <p>
+          Standard budgeting spreadsheets only track total projected spend. However, major events like weddings require payments staggered across vendor deposits, mid-contract installments, and final balances. EternalPlan models cashflow chronologically against upcoming paychecks so couples can see whether they will have sufficient funds on the actual dates payments come due.
+        </p>
+
+        <h4>Technical Architecture &amp; Data Modeling</h4>
+        <div>
+          <ul>
+            <li><strong>Relational Database Design (PostgreSQL / Supabase):</strong> Designed relational schema in PostgreSQL (Supabase) to model one-to-many relationships across budget categories, payment milestones, and scheduled income dates.</li>
+            <li><strong>Chronological Cashflow Engine:</strong> Projects timeline balance across bi-weekly pay cycles to detect deficit risks before contracts are locked in.</li>
+            <li><strong>Gemini API Integration:</strong> Evaluates planned categories with AI prompts to identify hidden expenses like delivery fees, alterations, and taxes.</li>
+            <li><strong>AI-Assisted Workflow:</strong> Leveraged generative AI tooling to rapidly iterate on data structures, component logic, and automated edge-case handling.</li>
+          </ul>
+        </div>
+
+        <div>
+          <span>Repository: <a href="https://github.com/ThirstyCarrot/wedding-budget-planner" target="_blank" rel="noopener noreferrer">github.com/ThirstyCarrot/wedding-budget-planner</a></span>
+        </div>
+      </div>
+    </div>
+    <div class="modal-footer">
+      <button type="button" class="quiet-button" id="btnCloseProjectFooter">Close</button>
+    </div>
+  </dialog>
+<script src="../../script.js" defer></script>
+</body>
+</html>

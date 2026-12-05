@@ -1,170 +1,74 @@
-/**
- * Jacob Irish Portfolio - Client-Side Logic
- * - Native <dialog> Modal Controllers (Resume & EternalPlan Notes) with light-dismiss
- * - One-click Email Clipboard Copy
- * - Contact Form Handler
- * - Mobile Navigation Toggle & Header Scroll Styling
- */
+const byId = (id) => document.getElementById(id);
 
-document.addEventListener('DOMContentLoaded', () => {
+const year = byId("currentYear");
+if (year) year.textContent = new Date().getFullYear();
 
-  // --- Dynamic Year ---
-  const currentYearSpan = document.getElementById('currentYear');
-  if (currentYearSpan) {
-    currentYearSpan.textContent = new Date().getFullYear();
+const resumeDialog = byId("resumeModal");
+if (resumeDialog && typeof resumeDialog.showModal === "function") {
+  const resumeSection = byId("resume");
+  byId("resumeModalBody").append(byId("resumeContent"));
+  resumeSection.hidden = true;
+  for (const id of ["btnOpenResumeNav", "btnOpenResumeHero"]) {
+    byId(id).setAttribute("aria-haspopup", "dialog");
+    byId(id).addEventListener("click", (event) => {
+      if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+      event.preventDefault();
+      resumeDialog.showModal();
+    });
   }
+  if (window.location.hash === "#resume") resumeDialog.showModal();
+}
 
-  // --- Navigation Header Scroll Styling ---
-  const navHeader = document.getElementById('navHeader');
-  window.addEventListener('scroll', () => {
-    if (window.scrollY > 20) {
-      navHeader.classList.add('scrolled');
-    } else {
-      navHeader.classList.remove('scrolled');
-    }
+function connectDialog(dialog, closeIds) {
+  if (!dialog) return;
+  for (const id of closeIds) byId(id).addEventListener("click", () => dialog.close());
+  dialog.addEventListener("click", (event) => {
+    if (event.target !== dialog) return;
+    const rect = dialog.getBoundingClientRect();
+    if (event.clientX < rect.left || event.clientX > rect.right ||
+        event.clientY < rect.top || event.clientY > rect.bottom) dialog.close();
   });
+}
+connectDialog(resumeDialog, ["btnCloseResume", "btnCloseResumeFooter"]);
 
-  // --- Mobile Menu Toggle ---
-  const mobileMenuBtn = document.getElementById('mobileMenuBtn');
-  if (mobileMenuBtn && navHeader) {
-    mobileMenuBtn.addEventListener('click', () => {
-      const isExpanded = mobileMenuBtn.getAttribute('aria-expanded') === 'true';
-      mobileMenuBtn.setAttribute('aria-expanded', !isExpanded);
-      navHeader.classList.toggle('mobile-open');
-    });
+const projectDialog = byId("projectModal");
+if (projectDialog && typeof projectDialog.showModal === "function") {
+  const trigger = byId("eternalPlanNotes");
+  trigger.hidden = false;
+  trigger.setAttribute("aria-haspopup", "dialog");
+  trigger.addEventListener("click", () => projectDialog.showModal());
+  connectDialog(projectDialog, ["btnCloseProjectModal", "btnCloseProjectFooter"]);
+}
 
-    document.querySelectorAll('.nav-link').forEach(link => {
-      link.addEventListener('click', () => {
-        navHeader.classList.remove('mobile-open');
-        mobileMenuBtn.setAttribute('aria-expanded', 'false');
-      });
-    });
-  }
-
-  // --- Resume Modal Controller (Native <dialog>) ---
-  const resumeModal = document.getElementById('resumeModal');
-  const btnOpenResumeNav = document.getElementById('btnOpenResumeNav');
-  const btnOpenResumeHero = document.getElementById('btnOpenResumeHero');
-  const btnCloseResume = document.getElementById('btnCloseResume');
-  const btnCloseResumeFooter = document.getElementById('btnCloseResumeFooter');
-
-  function openResume() {
-    if (resumeModal && typeof resumeModal.showModal === 'function') {
-      resumeModal.showModal();
+const copyEmail = byId("copyEmailBtn");
+const address = "business@jacob.irish";
+if (copyEmail) {
+  copyEmail.addEventListener("click", async () => {
+    try {
+      await navigator.clipboard.writeText(address);
+      copyEmail.textContent = "Copied";
+    } catch {
+      copyEmail.textContent = "Copy unavailable";
     }
-  }
+    window.setTimeout(() => { copyEmail.textContent = "Copy email"; }, 2000);
+  });
+}
 
-  function closeResume() {
-    if (resumeModal && typeof resumeModal.close === 'function') {
-      resumeModal.close();
-    }
-  }
-
-  if (btnOpenResumeNav) btnOpenResumeNav.addEventListener('click', openResume);
-  if (btnOpenResumeHero) btnOpenResumeHero.addEventListener('click', openResume);
-  if (btnCloseResume) btnCloseResume.addEventListener('click', closeResume);
-  if (btnCloseResumeFooter) btnCloseResumeFooter.addEventListener('click', closeResume);
-
-  // Light dismiss on backdrop click
-  if (resumeModal) {
-    resumeModal.addEventListener('click', (e) => {
-      const dialogDimensions = resumeModal.getBoundingClientRect();
-      if (
-        e.clientX < dialogDimensions.left ||
-        e.clientX > dialogDimensions.right ||
-        e.clientY < dialogDimensions.top ||
-        e.clientY > dialogDimensions.bottom
-      ) {
-        resumeModal.close();
-      }
-    });
-  }
-
-  // --- Project Modal Controller ---
-  const projectModal = document.getElementById('projectModal');
-  const btnCloseProjectModal = document.getElementById('btnCloseProjectModal');
-  const btnCloseProjectFooter = document.getElementById('btnCloseProjectFooter');
-
-  window.openProjectModal = function(projectId) {
-    if (projectModal && typeof projectModal.showModal === 'function') {
-      projectModal.showModal();
-    }
-  };
-
-  function closeProjectModal() {
-    if (projectModal && typeof projectModal.close === 'function') {
-      projectModal.close();
-    }
-  }
-
-  if (btnCloseProjectModal) btnCloseProjectModal.addEventListener('click', closeProjectModal);
-  if (btnCloseProjectFooter) btnCloseProjectFooter.addEventListener('click', closeProjectModal);
-
-  if (projectModal) {
-    projectModal.addEventListener('click', (e) => {
-      const rect = projectModal.getBoundingClientRect();
-      if (
-        e.clientX < rect.left ||
-        e.clientX > rect.right ||
-        e.clientY < rect.top ||
-        e.clientY > rect.bottom
-      ) {
-        projectModal.close();
-      }
-    });
-  }
-
-  // --- Copy Email to Clipboard ---
-  const copyEmailBtn = document.getElementById('copyEmailBtn');
-  if (copyEmailBtn) {
-    copyEmailBtn.addEventListener('click', async () => {
-      try {
-        await navigator.clipboard.writeText('business@jacob.irish');
-        const originalText = copyEmailBtn.textContent;
-        copyEmailBtn.textContent = 'Copied! ✓';
-        copyEmailBtn.style.color = '#34d399';
-        copyEmailBtn.style.borderColor = '#10b981';
-        setTimeout(() => {
-          copyEmailBtn.textContent = originalText;
-          copyEmailBtn.style.color = '';
-          copyEmailBtn.style.borderColor = '';
-        }, 2500);
-      } catch (err) {
-        window.location.href = 'mailto:business@jacob.irish';
-      }
-    });
-  }
-
-  // --- Contact Form Submission ---
-  const contactForm = document.getElementById('contactForm');
-  const formStatus = document.getElementById('formStatus');
-
-  if (contactForm) {
-    contactForm.addEventListener('submit', (e) => {
-      e.preventDefault();
-      const name = document.getElementById('contactName')?.value || '';
-      const email = document.getElementById('contactEmail')?.value || '';
-      const subject = document.getElementById('contactSubject')?.value || 'Internship Inquiry';
-      const message = document.getElementById('contactMessage')?.value || '';
-
-      const body = `Name: ${name}%0D%0AEmail: ${email}%0D%0A%0D%0AMessage:%0D%0A${encodeURIComponent(message)}`;
-      const mailtoUrl = `mailto:business@jacob.irish?subject=${encodeURIComponent(subject)}&body=${body}`;
-
-      if (formStatus) {
-        formStatus.style.display = 'block';
-        formStatus.style.color = '#34d399';
-        formStatus.innerHTML = `Opening your email client to send to <strong>business@jacob.irish</strong>...`;
-      }
-
-      window.location.href = mailtoUrl;
-
-      setTimeout(() => {
-        contactForm.reset();
-        if (formStatus) {
-          formStatus.innerHTML = `Message prepared! You can also reach out directly at <a href="mailto:business@jacob.irish" style="color: #38bdf8; text-decoration: underline;">business@jacob.irish</a>.`;
-        }
-      }, 1500);
-    });
-  }
-
-});
+const contactForm = byId("contactForm");
+if (contactForm) {
+  contactForm.addEventListener("submit", (event) => {
+    event.preventDefault();
+    const fields = new FormData(contactForm);
+    const body = [
+      "Name: " + fields.get("name"),
+      "Email: " + fields.get("email"),
+      "",
+      fields.get("message"),
+    ].join("\r\n");
+    const status = byId("formStatus");
+    status.hidden = false;
+    status.textContent = "Opening your email app with a draft.";
+    window.location.href = "mailto:" + address + "?subject=" +
+      encodeURIComponent(fields.get("subject")) + "&body=" + encodeURIComponent(body);
+  });
+}
