@@ -11,8 +11,8 @@
   <meta property="og:url" content="https://jacob.irish/">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;800&amp;display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css">
+  <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:opsz,wght@6..96,400..500&amp;family=Geist:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css?v=specimen-1">
 </head>
 <body>
 
@@ -22,6 +22,7 @@
     <a class="wordmark" href="#hero">Jacob Irish</a>
     <nav id="navLinks" aria-label="Main navigation">
       <a class="nav-link" href="#projects">Projects</a>
+      <a class="nav-link nav-field" href="projects/field-notes/">Field Notes</a>
       <a class="nav-link" href="#about">About</a>
       <a class="nav-link" href="#contact">Contact</a>
     </nav>
@@ -46,25 +47,21 @@
   <section class="project-band" id="projects" aria-labelledby="projectsTitle">
     <div class="wrap section-space">
       <h2 id="projectsTitle">Selected work</h2>
-      <article class="featured-project">
-        <div>
-          <h3>Field Notes</h3>
-          <p class="project-context">BYU INTEX team project, December 2026</p>
-          <p>An Android app for Solomon Rise &amp; Care Association staff to record visits offline and sync them for review.</p>
-          <a href="projects/field-notes/">Read the Field Notes case study</a>
-        </div>
-        <figure class="app-crop">
-          <img src="assets/field-notes-android.webp" width="864" height="788" alt="Field Notes Android preview with its staff sign-in screen" loading="lazy">
-        </figure>
-      </article>
       <article class="project-row">
         <div>
           <h3>EternalPlan</h3>
           <p>A PostgreSQL-backed wedding planner that compares deposits and vendor deadlines with scheduled income.</p>
         </div>
-        <div class="actions">
-          <a href="projects/eternalplan/" id="eternalPlanNotes">View the data model</a>
-          <a href="https://github.com/ThirstyCarrot/wedding-budget-planner">GitHub repository</a>
+        <div class="project-index">
+          <ul aria-label="EternalPlan data model">
+            <li>Budget categories</li>
+            <li>Payment milestones</li>
+            <li>Scheduled income</li>
+          </ul>
+          <div class="actions">
+            <a href="projects/eternalplan/" id="eternalPlanNotes">View the data model</a>
+            <a href="https://github.com/ThirstyCarrot/wedding-budget-planner">GitHub repository</a>
+          </div>
         </div>
       </article>
     </div>
