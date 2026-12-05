@@ -4,15 +4,15 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>EternalPlan | Jacob Irish</title>
-  <meta name="description" content="The relational data model behind a wedding budget and cash flow planner.">
+  <meta name="description" content="A personal wedding budget and savings planner deployed on Vercel and built with Supabase.">
   <link rel="canonical" href="https://jacob.irish/projects/eternalplan/">
   <meta property="og:title" content="EternalPlan | Jacob Irish">
-  <meta property="og:description" content="The relational data model behind a wedding budget and cash flow planner.">
+  <meta property="og:description" content="A personal wedding budget and savings planner deployed on Vercel and built with Supabase.">
   <meta property="og:url" content="https://jacob.irish/projects/eternalplan/">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:opsz,wght@6..96,400..500&amp;family=Geist:wght@400;500;600&amp;display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="../../styles.css?v=specimen-1">
+  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400..700&amp;display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../styles.css?v=projects-2">
 </head>
 <body>
 <header class="site-header">
@@ -20,7 +20,7 @@
     <a class="wordmark" href="../../">Jacob Irish</a>
     <nav aria-label="Main navigation">
       <a href="../../#projects">Projects</a>
-      <a class="nav-field" href="../../projects/field-notes/">Field Notes</a>
+      <a href="../../projects/field-notes/">Field Notes</a>
       <a href="../../#about">About</a>
       <a href="../../#contact">Contact</a>
     </nav>
@@ -31,14 +31,18 @@
 <main>
   <section class="wrap text-hero">
     <h1>EternalPlan</h1>
-    <p class="lede">A wedding budget planner built around when payments come due.</p>
-    <a class="button" href="https://github.com/ThirstyCarrot/wedding-budget-planner">View repository</a>
+    <p class="lede">My personal wedding budget planner, built around when payments come due.</p>
+    <div class="actions">
+      <a class="button" href="https://eternalplan.vercel.app/">Open EternalPlan</a>
+      <a href="https://github.com/ThirstyCarrot/wedding-budget-planner">View repository</a>
+    </div>
   </section>
   <section class="project-band">
     <div class="wrap section-space article-grid case-chapter">
-      <h2>The relational model</h2>
+      <h2>From budget to working app</h2>
       <div class="prose">
-        <p>A wedding expense can be paid in several installments. Separating categories, payments, and income makes it possible to check whether cash is available on each due date.</p>
+        <p>I built EternalPlan as an independent project and deployed it on Vercel. I used Supabase for the PostgreSQL database and to keep shared plans in sync across accounts.</p>
+        <p>The planner compares upcoming deposits and installments with available savings and scheduled paychecks, so couples can see when a payment may fall short.</p>
       </div>
     </div>
   </section>

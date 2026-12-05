@@ -1,6 +1,6 @@
-/* Hallmark · shape: Marquee Hero · genre: editorial · theme: Specimen (deal 2/3) · job: hire · draw: 1f9fa3 · redesign: full
- * hero: Ledge · nav: edge-aligned tabs · footer: index strip · imagery: portrait and Android preview · signature: monochrome portrait opposite a serif nameplate
- * axes: light/high-contrast-serif/cool · posture: restrained · v2.0.0 */
+/* Hallmark · shape: Marquee Hero · genre: editorial · theme: Specimen layout, Geist type · job: hire · draw: 1f9fa3 · redesign: full
+ * hero: Ledge · nav: edge-aligned tabs · footer: index strip · imagery: portrait and Android preview · signature: monochrome portrait opposite a sans-serif introduction
+ * axes: light/grotesk/cool · posture: restrained · v2.0.0 */
 /* Hallmark · pre-emit critique: P4 H5 E4 S4 R5 V4 · weakest: S, the introduction felt generic until the portrait and work index shared one alignment. */
 :root {
   color-scheme: light;
@@ -15,7 +15,6 @@
   --line: #d6d5cd;
   --line-strong: #747786;
   --overlay: rgb(21 25 45 / 58%);
-  --font-display: "Bodoni Moda", Georgia, serif;
   --font-body: "Geist", system-ui, sans-serif;
   --wrap: 68rem;
   --gap: clamp(1.6rem, 5vw, 4.75rem);
@@ -28,11 +27,10 @@ body { margin: 0; background: var(--paper); color: var(--ink); font-family: var(
 img { display: block; max-width: 100%; height: auto; }
 figure { margin: 0; }
 p { max-width: 60ch; margin: 0 0 1rem; }
-h1, h2, h3, h4 { margin: 0 0 .35em; font-family: var(--font-display); line-height: 1.02; min-width: 0; font-weight: 450; overflow-wrap: break-word; text-wrap: balance; }
-h1, h2 { font-variation-settings: "opsz" 72; }
-h1 { font-size: clamp(4rem, 8vw, 7.5rem); letter-spacing: -.054em; }
-h2 { font-size: clamp(2.25rem, 4.9vw, 4.35rem); letter-spacing: -.045em; }
-h3 { font-variation-settings: "opsz" 44; font-size: clamp(1.85rem, 3.4vw, 3.2rem); letter-spacing: -.035em; }
+h1, h2, h3, h4 { margin: 0 0 .35em; line-height: 1.08; min-width: 0; font-weight: 650; overflow-wrap: break-word; text-wrap: balance; }
+h1 { font-size: clamp(3rem, 6.8vw, 6rem); letter-spacing: -.045em; }
+h2 { font-size: clamp(1.8rem, 3.9vw, 3.2rem); letter-spacing: -.035em; }
+h3 { font-size: clamp(1.4rem, 2.7vw, 2.3rem); letter-spacing: -.025em; }
 a { color: var(--blue); text-underline-offset: .24em; overflow-wrap: anywhere; }
 a:hover { color: var(--blue-deep); text-decoration-thickness: 2px; }
 :where(a, button, input, textarea):focus-visible { outline: 3px solid var(--blue); outline-offset: 4px; }
@@ -53,7 +51,6 @@ a:hover { color: var(--blue-deep); text-decoration-thickness: 2px; }
 .nav-row nav a, .wordmark { color: var(--ink); }
 .nav-row nav a:hover, .wordmark:hover { color: var(--blue); }
 .nav-row .wordmark { font-weight: 600; font-size: 1.05rem; }
-.nav-row .nav-field { color: var(--blue); font-weight: 600; }
 .nav-row a[aria-current="page"] { text-decoration: underline; text-decoration-thickness: 2px; }
 .resume-link { border: 1px solid var(--line-strong); padding-inline: .95rem; }
 .resume-link:hover { background: var(--blue-wash); }
@@ -92,13 +89,21 @@ a:hover { color: var(--blue-deep); text-decoration-thickness: 2px; }
 .project-band { background: var(--surface); color: var(--ink); }
 #projects { border-block: 1px solid var(--line); }
 #projects .section-space { padding-block: clamp(2.5rem, 4.2vw, 4rem); }
-#projects h2 { font-family: var(--font-body); font-size: 1rem; font-weight: 600; letter-spacing: normal; margin-bottom: 1.25rem; }
+#projects h2 { font-family: var(--font-body); font-size: 1.25rem; font-weight: 650; letter-spacing: -.01em; margin-bottom: 1.25rem; }
 .project-row, .profile-grid, .contact-layout, .article-grid, .workflow-layout { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--gap); }
 .project-row { grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); align-items: start; border-top: 1px solid var(--line-strong); padding-top: 1.6rem; }
-.project-row h3 { font-size: clamp(2.6rem, 5.7vw, 5rem); }
+.project-row + .project-row { margin-top: clamp(2rem, 4vw, 3.25rem); }
+.project-row h3 { font-size: clamp(1.9rem, 3.8vw, 3.2rem); }
 .project-index ul { margin: 0; padding: 0; list-style: none; border-top: 1px solid var(--line); }
 .project-index li { padding-block: .45rem; border-bottom: 1px solid var(--line); color: var(--muted); }
 .project-index .actions { margin-top: 1rem; }
+.gallery-caption { color: var(--muted); margin-bottom: 1.5rem; }
+.gallery { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--gap); }
+.gallery-item { border-top: 1px solid var(--line); padding-top: 1rem; }
+.gallery-item img { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; object-position: top; border: 1px solid var(--line); background: var(--surface); margin-bottom: 1.25rem; }
+.gallery-item h3 { font-size: clamp(1.35rem, 2.4vw, 2rem); }
+.gallery-item p { color: var(--muted); }
+#about { border-top: 1px solid var(--line); }
 .profile-grid { grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr); }
 .profile-intro { font-size: clamp(1.25rem, 2.9vw, 2.55rem); line-height: 1.22; max-width: none; }
 .contact-band { background: var(--surface); color: var(--ink); border-block: 1px solid var(--line); }
@@ -129,8 +134,11 @@ dialog::backdrop { background: var(--overlay); }
 figcaption { margin-top: .6rem; }
 .case-hero .button, .text-hero .button { margin-top: .5rem; }
 .article-grid { align-items: center; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); }
-.case-chapter h2 { font-size: clamp(2.25rem, 5.4vw, 4.55rem); }
+.case-chapter h2 { font-size: clamp(1.75rem, 4.4vw, 3.65rem); }
 .case-chapter .prose > p:first-child { font-size: 1.15rem; line-height: 1.55; }
+.case-facts { margin: 1.25rem 0 0; border-top: 1px solid var(--line); }
+.case-facts > div { display: grid; grid-template-columns: minmax(4.25rem, 20%) minmax(0, 1fr); gap: .75rem; padding-block: .55rem; border-bottom: 1px solid var(--line); }
+.case-facts dd { margin: 0; color: var(--muted); }
 #workflow { padding-block: clamp(3rem, 7vw, 7rem); }
 #workflow h2 { margin-bottom: .75em; }
 .workflow-layout { align-items: start; }
@@ -150,7 +158,7 @@ figcaption { margin-top: .6rem; }
 @media (max-width: 45rem) {
   .nav-row { column-gap: .6rem; }
   .nav-row nav { order: 1; width: 100%; }
-  .hero-section, .case-hero, .project-row, .profile-grid, .contact-layout, .article-grid, .workflow-layout { grid-template-columns: minmax(0, 1fr); }
+  .hero-section, .case-hero, .project-row, .gallery, .profile-grid, .contact-layout, .article-grid, .workflow-layout { grid-template-columns: minmax(0, 1fr); }
   .hero-section { gap: 1.85rem; }
   .portrait, .case-visual { justify-self: start; }
   .portrait { width: min(70%, 15rem); }
