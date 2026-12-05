@@ -1,5 +1,5 @@
 /* Hallmark · shape: Marquee Hero · genre: editorial · theme: Specimen layout, Geist type · job: hire · draw: 1f9fa3 · redesign: full
- * hero: Ledge · nav: edge-aligned tabs · footer: index strip · imagery: portrait and Android preview · signature: monochrome portrait opposite a sans-serif introduction
+ * hero: Ledge · nav: edge-aligned tabs · footer: index strip · imagery: portrait and Android preview · signature: color portrait opposite a sans-serif introduction
  * axes: light/grotesk/cool · posture: restrained · v2.0.0 */
 /* Hallmark · pre-emit critique: P4 H5 E4 S4 R5 V4 · weakest: S, the introduction felt generic until the portrait and work index shared one alignment. */
 :root {
@@ -84,7 +84,7 @@ a:hover { color: var(--blue-deep); text-decoration-thickness: 2px; }
 .quiet-button { border-color: var(--line-strong); background: var(--paper); color: var(--blue); }
 .quiet-button:hover { background: var(--blue-wash); }
 .portrait { width: min(100%, 19.5rem); justify-self: end; padding: .45rem; border: 1px solid var(--line); }
-.portrait img { width: 100%; aspect-ratio: 7 / 8; object-fit: cover; object-position: center 30%; filter: grayscale(1) contrast(.95); }
+.portrait img { width: 100%; aspect-ratio: 7 / 8; object-fit: cover; object-position: center 30%; }
 
 .project-band { background: var(--surface); color: var(--ink); }
 #projects { border-block: 1px solid var(--line); }
