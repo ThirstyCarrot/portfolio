@@ -40,7 +40,7 @@ a:hover { color: var(--accent-hover); }
 .section-space { padding-block: clamp(3.25rem, 7vw, 7rem); }
 .skip-link { position: absolute; z-index: 2; inset: .5rem auto auto .5rem; padding: .5rem 1rem; background: var(--ground); }
 .skip-link:not(:focus-visible) { transform: translateY(-130%); }
-.site-header { border-bottom: 1px solid var(--line); }
+.site-header { background: var(--panel); color: var(--ink); }
 .nav-row, .site-footer, .actions { display: flex; flex-wrap: wrap; align-items: center; gap: .75rem 1.25rem; }
 .nav-row { min-height: 4.75rem; justify-content: space-between; padding-block: .5rem; }
 .nav-row nav { display: flex; flex-wrap: wrap; gap: .25rem clamp(.75rem, 3vw, 1.85rem); }
