@@ -1,4 +1,4 @@
-# Jacob Irish — Personal Portfolio & Resume Website
+# Jacob Irish — Personal Portfolio
 
 A clean, honest, and professional website built for **Jacob Irish**, an Information Systems student in the Junior IS Core at the **Brigham Young University Marriott School of Business**.
 
@@ -24,7 +24,7 @@ This site is built to be **100% authentic and grounded**—representing where Ja
 
 ```
 C:\Antigravity\jacob-irish-portfolio\
-├── index.html        # Clean, semantic HTML5 webpage & native <dialog> resume
+├── index.html        # Portfolio homepage, project gallery, and About
 ├── styles.css        # Responsive dark-mode design system & print styles
 ├── script.js         # Lightweight modal controls & email copy
 ├── README.md         # Documentation & free hosting guide

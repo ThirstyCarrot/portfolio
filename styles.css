@@ -52,8 +52,6 @@ a:hover { color: var(--blue-deep); text-decoration-thickness: 2px; }
 .nav-row nav a:hover, .wordmark:hover { color: var(--blue); }
 .nav-row .wordmark { font-weight: 600; font-size: 1.05rem; }
 .nav-row a[aria-current="page"] { text-decoration: underline; text-decoration-thickness: 2px; }
-.resume-link { border: 1px solid var(--line-strong); padding-inline: .95rem; }
-.resume-link:hover { background: var(--blue-wash); }
 
 .hero-section, .case-hero {
   display: grid;
@@ -118,13 +116,10 @@ input, textarea { width: 100%; min-width: 0; min-height: 3rem; padding: .65rem .
 textarea { resize: vertical; }
 .site-footer { justify-content: space-between; border-top: 1px solid var(--line); padding-block: 1.25rem; }
 figcaption, .site-footer { font-size: .88rem; color: var(--muted); }
-.resume-section { padding-block: 3rem; }
-.resume-section h3, #resumeContent h3 { font-size: 1.65rem; margin-top: 1.15em; }
 dt { font-weight: 600; }
 dd { margin: 0 0 1rem; max-width: 58ch; }
 dialog { max-width: min(42rem, calc(100% - 2 * var(--gutter))); max-height: calc(100svh - 2rem); padding: clamp(1rem, 4vw, 2rem); border: 1px solid var(--line-strong); background: var(--paper); color: var(--ink); }
 dialog::backdrop { background: var(--overlay); }
-.dialog-close { margin-bottom: 1.25rem; }
 .modal-header, .modal-footer { display: flex; align-items: flex-start; justify-content: space-between; gap: 1rem; }
 .modal-close-btn { min-height: 2.75rem; min-width: 2.75rem; border: 1px solid var(--line-strong); background: var(--paper); color: var(--ink); cursor: pointer; font: inherit; }
 

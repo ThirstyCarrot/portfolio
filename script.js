@@ -3,22 +3,6 @@ const byId = (id) => document.getElementById(id);
 const year = byId("currentYear");
 if (year) year.textContent = new Date().getFullYear();
 
-const resumeDialog = byId("resumeModal");
-if (resumeDialog && typeof resumeDialog.showModal === "function") {
-  const resumeSection = byId("resume");
-  byId("resumeModalBody").append(byId("resumeContent"));
-  resumeSection.hidden = true;
-  for (const id of ["btnOpenResumeNav", "btnOpenResumeHero"]) {
-    byId(id).setAttribute("aria-haspopup", "dialog");
-    byId(id).addEventListener("click", (event) => {
-      if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
-      event.preventDefault();
-      resumeDialog.showModal();
-    });
-  }
-  if (window.location.hash === "#resume") resumeDialog.showModal();
-}
-
 function connectDialog(dialog, closeIds) {
   if (!dialog) return;
   for (const id of closeIds) byId(id).addEventListener("click", () => dialog.close());
@@ -29,7 +13,6 @@ function connectDialog(dialog, closeIds) {
         event.clientY < rect.top || event.clientY > rect.bottom) dialog.close();
   });
 }
-connectDialog(resumeDialog, ["btnCloseResume", "btnCloseResumeFooter"]);
 
 const projectDialog = byId("projectModal");
 if (projectDialog && typeof projectDialog.showModal === "function") {

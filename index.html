@@ -12,7 +12,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400..700&amp;display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=projects-3">
+  <link rel="stylesheet" href="styles.css?v=about-1">
 </head>
 <body>
 
@@ -26,7 +26,6 @@
       <a class="nav-link" href="#about">About</a>
       <a class="nav-link" href="#contact">Contact</a>
     </nav>
-    <a class="resume-link" href="#resume" id="btnOpenResumeNav">Résumé</a>
   </div>
 </header>
 <main id="mainContent">
@@ -36,7 +35,6 @@
       <p class="lede">BYU Information Systems student building offline tools and data-driven applications.</p>
       <div class="actions">
         <a class="button" href="#projects">View projects</a>
-        <a href="#resume" id="btnOpenResumeHero">View résumé</a>
       </div>
     </div>
     <figure class="portrait">
@@ -105,7 +103,8 @@
     <div>
       <h2 id="aboutTitle">About</h2>
       <div id="education">
-        <p class="profile-intro">I study Information Systems at BYU Marriott and build tools that help people make everyday decisions.</p>
+        <p class="profile-intro">I’m pursuing a B.S. in Information Systems at BYU Marriott and expect to graduate in April 2028.</p>
+        <p>My work outside the classroom includes campus logistics and route delivery at BYU Laundry and shift leadership at QuikTrip.</p>
       </div>
     </div>
     <div id="skills">
@@ -137,31 +136,11 @@
     </div>
   </section>
 
-  <section class="wrap section-space resume-section" id="resume" aria-labelledby="resumeModalTitle">
-    <div id="resumeContent">
-      <h2 id="resumeModalTitle">Résumé</h2>
-      <p>Brigham Young University, Marriott School of Business<br>B.S. in Information Systems, expected April 2028</p>
-      <h3>Technical projects</h3>
-      <dl>
-        <dt><a href="projects/field-notes/">Field Notes for Solomon Rise &amp; Care Association</a></dt>
-        <dd>Built an offline-first Android app and implemented revision checks and side-by-side staff review for conflicting edits.</dd>
-        <dt><a href="projects/eternalplan/">EternalPlan</a></dt>
-        <dd>Modeled wedding payment deadlines against scheduled income using PostgreSQL and React.</dd>
-      </dl>
-      <h3>Experience</h3>
-      <p>BYU Laundry, Logistics &amp; Route Delivery Specialist<br>QuikTrip, Assistant Manager / Shift Lead</p>
-    </div>
-  </section>
 </main>
 <footer class="wrap site-footer">
   <span>© <span id="currentYear">2026</span> Jacob Irish</span>
   <a href="#hero">Back to top</a>
 </footer>
-<dialog id="resumeModal" aria-labelledby="resumeModalTitle">
-  <button type="button" class="quiet-button dialog-close" id="btnCloseResume">Close résumé</button>
-  <div id="resumeModalBody"></div>
-  <button type="button" class="quiet-button" id="btnCloseResumeFooter">Close</button>
-</dialog>
-<script src="script.js" defer></script>
+<script src="script.js?v=about-1" defer></script>
 </body>
 </html>
