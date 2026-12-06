@@ -110,6 +110,9 @@ a:hover { color: var(--blue-deep); text-decoration-thickness: 2px; }
 .project-index ul { margin: 0; padding: 0; list-style: none; border-top: 1px solid var(--line); }
 .project-index li { padding-block: .45rem; border-bottom: 1px solid var(--line); color: var(--muted); }
 .project-index .actions { margin-top: 1rem; }
+.project-demo { margin: 0; }
+.project-demo video { display: block; width: 100%; height: auto; border: 1px solid var(--line-strong); background: var(--ink); }
+.project-demo figcaption { color: var(--muted); font-size: .9rem; margin-top: .6rem; }
 .gallery-caption { color: var(--muted); margin-bottom: 1.5rem; }
 .gallery { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--gap); }
 .gallery-item { border-top: 1px solid var(--line); padding-top: 1rem; }

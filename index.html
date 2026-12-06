@@ -12,7 +12,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400..700&amp;display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=featured-1">
+  <link rel="stylesheet" href="styles.css?v=glor-demo-1">
 </head>
 <body>
 
@@ -69,6 +69,20 @@
           </div>
         </div>
       </article>
+      <article class="project-row" id="glor">
+        <div>
+          <h3>Glór</h3>
+          <p>I built this Windows assistant to dictate into the active app and ask about anything on screen. With Circle to Ask, I draw around a detail and ask a question aloud. Glór sends the selection and question to Gemini and shows the answer in a floating card where I can ask follow-up questions.</p>
+          <p>Glór remembers where dictation started and offers a copyable result if it can’t insert the text there. Built with Python, PyQt6, and the Gemini API.</p>
+        </div>
+        <figure class="project-demo" id="glor-demo">
+          <video controls playsinline preload="none" poster="assets/glor-circle-to-ask.webp" width="960" height="540" aria-label="Glór Circle to Ask demo" aria-describedby="glor-demo-caption">
+            <source src="assets/glor-circle-to-ask.mp4" type="video/mp4">
+            <a href="assets/glor-circle-to-ask.mp4">Download the Glór demo</a>
+          </video>
+          <figcaption id="glor-demo-caption">Circle to Ask demo using a fictional document and a sample answer. The question appears on screen.</figcaption>
+        </figure>
+      </article>
       <article class="project-row">
         <div>
           <h3>EternalPlan</h3>
@@ -90,7 +104,7 @@
 
   <section class="wrap section-space gallery-section" id="gallery" aria-labelledby="galleryTitle">
     <h2 id="galleryTitle">Smaller projects</h2>
-    <p class="gallery-caption">Previews use sample data.</p>
+    <p class="gallery-caption">Previews use sample data. <a href="#glor-demo">Watch the Glór demo</a></p>
     <div class="gallery">
       <article class="gallery-item">
         <img src="assets/studypulse-preview.webp" width="960" height="540" alt="StudyPulse AI showing example coursework on its Kanban board" loading="lazy">
@@ -103,11 +117,6 @@
         <h3>Expense Tracker</h3>
         <p>A lightweight browser app for allocating funds and tracking monthly spending by category.</p>
         <a href="https://github.com/ThirstyCarrot/Expense-Tracker" aria-label="Expense Tracker on GitHub">View on GitHub</a>
-      </article>
-      <article class="gallery-item" id="glor">
-        <h3>Glór</h3>
-        <p>I built this Windows app to dictate into the app I’m already using or ask about something on my screen. With Circle to Ask, I draw around a detail and ask a question aloud. Glór sends the selected region and question to Gemini and shows the answer in a floating card that supports follow-up questions.</p>
-        <p>Glór remembers where dictation started and shows a copyable result if it can’t insert the text there. Built with Python, PyQt6, and the Gemini API.</p>
       </article>
     </div>
   </section>
