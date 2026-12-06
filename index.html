@@ -9,22 +9,19 @@
   <meta property="og:title" content="Jacob Irish | Information Systems Portfolio">
   <meta property="og:description" content="BYU Information Systems student building offline tools and data-driven applications.">
   <meta property="og:url" content="https://jacob.irish/">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400..700&amp;display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=glor-demo-1">
+  <link rel="stylesheet" href="styles.css?v=perf-1">
 </head>
 <body>
 
 <a class="skip-link" href="#mainContent">Skip to content</a>
-<header class="site-header" id="navHeader">
+<header class="site-header">
   <div class="wrap nav-row">
     <a class="wordmark" href="#hero">Jacob Irish</a>
-    <nav id="navLinks" aria-label="Main navigation">
-      <a class="nav-link" href="#projects">Projects</a>
-      <a class="nav-link" href="projects/field-notes/">Field Notes</a>
-      <a class="nav-link" href="#about">About</a>
-      <a class="nav-link" href="#contact">Contact</a>
+    <nav aria-label="Main navigation">
+      <a href="#projects">Projects</a>
+      <a href="projects/field-notes/">Field Notes</a>
+      <a href="#about">About</a>
+      <a href="#contact">Contact</a>
     </nav>
   </div>
 </header>
@@ -38,7 +35,10 @@
       </div>
     </div>
     <figure class="portrait">
-      <img src="assets/jacob-irish.jpg" alt="Jacob Irish" fetchpriority="high">
+      <img src="assets/jacob-irish-682.webp"
+           srcset="assets/jacob-irish-341.webp 341w, assets/jacob-irish-682.webp 682w"
+           sizes="(max-width: 24rem) 68vw, (max-width: 45rem) 14.5rem, 18.5rem"
+           width="682" height="1024" alt="Jacob Irish" fetchpriority="high">
     </figure>
   </section>
 
@@ -64,8 +64,8 @@
             <li>TanStack Start and Vercel</li>
           </ul>
           <div class="actions">
-            <a href="https://studentsteals.vercel.app/">Visit StudentSteals</a>
-            <a href="https://github.com/BYUISJC-team-308/exact-pixel-match-94">Team repository</a>
+            <a href="https://studentsteals.vercel.app/" target="_blank" rel="noopener">Visit StudentSteals</a>
+            <a href="https://github.com/BYUISJC-team-308/exact-pixel-match-94" target="_blank" rel="noopener">Team repository</a>
           </div>
         </div>
       </article>
@@ -76,7 +76,7 @@
           <p>Glór remembers where dictation started and offers a copyable result if it can’t insert the text there. Built with Python, PyQt6, and the Gemini API.</p>
         </div>
         <figure class="project-demo" id="glor-demo">
-          <video controls playsinline preload="none" poster="assets/glor-circle-to-ask.webp" width="960" height="540" aria-label="Glór Circle to Ask demo" aria-describedby="glor-demo-caption">
+          <video controls playsinline loading="lazy" preload="none" poster="assets/glor-circle-to-ask.webp" width="960" height="540" aria-label="Glór Circle to Ask demo" aria-describedby="glor-demo-caption">
             <source src="assets/glor-circle-to-ask.mp4" type="video/mp4">
             <a href="assets/glor-circle-to-ask.mp4">Download the Glór demo</a>
           </video>
@@ -94,29 +94,29 @@
             <li>Supabase and PostgreSQL</li>
           </ul>
           <div class="actions">
-            <a href="projects/eternalplan/" id="eternalPlanNotes">About EternalPlan</a>
-            <a href="https://eternalplan.vercel.app/">Open EternalPlan</a>
+            <a href="projects/eternalplan/">About EternalPlan</a>
+            <a href="https://eternalplan.vercel.app/" target="_blank" rel="noopener">Open EternalPlan</a>
           </div>
         </div>
       </article>
     </div>
   </section>
 
-  <section class="wrap section-space gallery-section" id="gallery" aria-labelledby="galleryTitle">
+  <section class="wrap section-space" id="gallery" aria-labelledby="galleryTitle">
     <h2 id="galleryTitle">Smaller projects</h2>
-    <p class="gallery-caption">Previews use sample data. <a href="#glor-demo">Watch the Glór demo</a></p>
+    <p class="gallery-caption">Previews use sample data.</p>
     <div class="gallery">
       <article class="gallery-item">
         <img src="assets/studypulse-preview.webp" width="960" height="540" alt="StudyPulse AI showing example coursework on its Kanban board" loading="lazy">
         <h3>StudyPulse AI</h3>
         <p>A coursework tracker for assignments, readings, and project milestones, with list, board, and calendar views.</p>
-        <a href="https://github.com/ThirstyCarrot/study-tracker" aria-label="StudyPulse AI on GitHub">View on GitHub</a>
+        <a href="https://github.com/ThirstyCarrot/study-tracker" target="_blank" rel="noopener" aria-label="StudyPulse AI on GitHub">View on GitHub</a>
       </article>
       <article class="gallery-item">
         <img src="assets/expense-tracker-preview.webp" width="960" height="540" alt="Expense Tracker showing example income, spending, savings, and unallocated funds" loading="lazy">
         <h3>Expense Tracker</h3>
         <p>A lightweight browser app for allocating funds and tracking monthly spending by category.</p>
-        <a href="https://github.com/ThirstyCarrot/Expense-Tracker" aria-label="Expense Tracker on GitHub">View on GitHub</a>
+        <a href="https://github.com/ThirstyCarrot/Expense-Tracker" target="_blank" rel="noopener" aria-label="Expense Tracker on GitHub">View on GitHub</a>
       </article>
     </div>
   </section>
@@ -143,7 +143,10 @@
           <a href="mailto:business@jacob.irish">business@jacob.irish</a>
           <button type="button" class="quiet-button" id="copyEmailBtn">Copy email</button>
         </div>
-        <p class="actions"><a href="https://www.linkedin.com/in/jacobirish4556">LinkedIn</a><a href="https://github.com/ThirstyCarrot">GitHub</a></p>
+        <p class="actions">
+          <a href="https://www.linkedin.com/in/jacobirish4556" target="_blank" rel="noopener">LinkedIn</a>
+          <a href="https://github.com/ThirstyCarrot" target="_blank" rel="noopener">GitHub</a>
+        </p>
       </div>
       <form id="contactForm" action="mailto:business@jacob.irish" method="post" enctype="text/plain">
         <div class="form-row">
@@ -152,7 +155,7 @@
         </div>
         <label for="contactSubject">Subject<input name="subject" id="contactSubject" required></label>
         <label for="contactMessage">Message<textarea name="message" id="contactMessage" rows="4" required></textarea></label>
-        <button type="submit" class="quiet-button" id="btnSubmitForm">Open email draft</button>
+        <button type="submit" class="quiet-button">Open email draft</button>
         <p role="status" id="formStatus" hidden></p>
       </form>
     </div>
@@ -163,6 +166,6 @@
   <span>© <span id="currentYear">2026</span> Jacob Irish</span>
   <a href="#hero">Back to top</a>
 </footer>
-<script src="script.js?v=about-1" defer></script>
+<script src="script.js?v=perf-1" defer></script>
 </body>
 </html>

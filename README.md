@@ -26,7 +26,7 @@ This site is built to be **100% authentic and grounded**—representing where Ja
 C:\Antigravity\jacob-irish-portfolio\
 ├── index.html        # Portfolio homepage, project gallery, and About
 ├── styles.css        # Responsive dark-mode design system & print styles
-├── script.js         # Lightweight modal controls & email copy
+├── script.js         # Homepage contact interactions
 ├── README.md         # Documentation & free hosting guide
 ├── projects/        # Field Notes and EternalPlan case studies
 └── assets/          # Portrait and Android preview screenshot

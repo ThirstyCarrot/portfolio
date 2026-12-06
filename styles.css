@@ -2,6 +2,14 @@
  * hero: Ledge · nav: edge-aligned tabs · footer: index strip · imagery: portrait and Android preview · signature: color portrait opposite a sans-serif introduction
  * axes: light/grotesk/cool · posture: restrained · v2.0.0 */
 /* Hallmark · pre-emit critique: P4 H5 E4 S4 R5 V4 · weakest: S, the introduction felt generic until the portrait and work index shared one alignment. */
+@font-face {
+  font-family: "Geist";
+  font-style: normal;
+  font-weight: 400 700;
+  font-display: swap;
+  src: url("assets/geist-latin.woff2") format("woff2");
+}
+
 :root {
   color-scheme: light;
   --paper: #f8f7f2;
@@ -14,7 +22,6 @@
   --blue-wash: #e5e8f5;
   --line: #d6d5cd;
   --line-strong: #747786;
-  --overlay: rgb(21 25 45 / 58%);
   --font-body: "Geist", system-ui, sans-serif;
   --wrap: 68rem;
   --gap: clamp(1.6rem, 5vw, 4.75rem);
@@ -110,7 +117,6 @@ a:hover { color: var(--blue-deep); text-decoration-thickness: 2px; }
 .project-index ul { margin: 0; padding: 0; list-style: none; border-top: 1px solid var(--line); }
 .project-index li { padding-block: .45rem; border-bottom: 1px solid var(--line); color: var(--muted); }
 .project-index .actions { margin-top: 1rem; }
-.project-demo { margin: 0; }
 .project-demo video { display: block; width: 100%; height: auto; border: 1px solid var(--line-strong); background: var(--ink); }
 .project-demo figcaption { color: var(--muted); font-size: .9rem; margin-top: .6rem; }
 .gallery-caption { color: var(--muted); margin-bottom: 1.5rem; }
@@ -136,11 +142,6 @@ textarea { resize: vertical; }
 figcaption, .site-footer { font-size: .88rem; color: var(--muted); }
 dt { font-weight: 600; }
 dd { margin: 0 0 1rem; max-width: 58ch; }
-dialog { max-width: min(42rem, calc(100% - 2 * var(--gutter))); max-height: calc(100svh - 2rem); padding: clamp(1rem, 4vw, 2rem); border: 1px solid var(--line-strong); background: var(--paper); color: var(--ink); }
-dialog::backdrop { background: var(--overlay); }
-.modal-header, .modal-footer { display: flex; align-items: flex-start; justify-content: space-between; gap: 1rem; }
-.modal-close-btn { min-height: 2.75rem; min-width: 2.75rem; border: 1px solid var(--line-strong); background: var(--paper); color: var(--ink); cursor: pointer; font: inherit; }
-
 .case-hero { grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); }
 .case-visual { width: min(100%, 28rem); justify-self: end; }
 .case-visual img { width: 100%; border: 1px solid var(--line); }

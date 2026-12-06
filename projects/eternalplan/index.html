@@ -9,10 +9,7 @@
   <meta property="og:title" content="EternalPlan | Jacob Irish">
   <meta property="og:description" content="A personal wedding budget and savings planner deployed on Vercel and built with Supabase.">
   <meta property="og:url" content="https://jacob.irish/projects/eternalplan/">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400..700&amp;display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="../../styles.css?v=featured-1">
+  <link rel="stylesheet" href="../../styles.css?v=perf-1">
 </head>
 <body>
 <header class="site-header">
@@ -32,8 +29,8 @@
     <h1>EternalPlan</h1>
     <p class="lede">My personal wedding budget planner, built around when payments come due.</p>
     <div class="actions">
-      <a class="button" href="https://eternalplan.vercel.app/">Open EternalPlan</a>
-      <a href="https://github.com/ThirstyCarrot/wedding-budget-planner">View repository</a>
+      <a class="button" href="https://eternalplan.vercel.app/" target="_blank" rel="noopener">Open EternalPlan</a>
+      <a href="https://github.com/ThirstyCarrot/wedding-budget-planner" target="_blank" rel="noopener">View repository</a>
     </div>
   </section>
   <section class="project-band">
@@ -41,7 +38,7 @@
       <h2>From budget to working app</h2>
       <div class="prose">
         <p>I built EternalPlan as an independent project and deployed it on Vercel. I used Supabase for the PostgreSQL database and to keep shared plans in sync across accounts.</p>
-        <p>The planner compares upcoming deposits and installments with available savings and scheduled paychecks, so couples can see when a payment may fall short.</p>
+        <p>The Gemini integration suggests expenses couples might overlook, such as delivery fees, alterations, and taxes.</p>
       </div>
     </div>
   </section>
@@ -58,43 +55,10 @@
       <h2>Which payment falls short?</h2>
       <div class="prose">
         <p>The model compares cumulative payments with income available on each due date. That helps show when a deposit may need to move or when more cash needs to be set aside.</p>
-        <button class="quiet-button" id="eternalPlanNotes" type="button" hidden>Read project notes</button>
       </div>
     </div>
   </section>
 </main>
 <footer class="wrap site-footer"><a href="../../#projects">Back to selected work</a><span>Jacob Irish</span></footer>
-<dialog class="modal-dialog" id="projectModal" aria-labelledby="projectModalTitle">
-    <div class="modal-header">
-      <h3 class="modal-title" id="projectModalTitle">EternalPlan Overview</h3>
-      <button type="button" class="modal-close-btn" id="btnCloseProjectModal" aria-label="Close modal">&times;</button>
-    </div>
-    <div class="modal-body" id="projectModalBody">
-      <div>
-        <h4>The Motivation</h4>
-        <p>
-          Standard budgeting spreadsheets only track total projected spend. However, major events like weddings require payments staggered across vendor deposits, mid-contract installments, and final balances. EternalPlan models cashflow chronologically against upcoming paychecks so couples can see whether they will have sufficient funds on the actual dates payments come due.
-        </p>
-
-        <h4>Technical Architecture &amp; Data Modeling</h4>
-        <div>
-          <ul>
-            <li><strong>Relational Database Design (PostgreSQL / Supabase):</strong> Designed relational schema in PostgreSQL (Supabase) to model one-to-many relationships across budget categories, payment milestones, and scheduled income dates.</li>
-            <li><strong>Chronological Cashflow Engine:</strong> Projects timeline balance across bi-weekly pay cycles to detect deficit risks before contracts are locked in.</li>
-            <li><strong>Gemini API Integration:</strong> Evaluates planned categories with AI prompts to identify hidden expenses like delivery fees, alterations, and taxes.</li>
-            <li><strong>AI-Assisted Workflow:</strong> Leveraged generative AI tooling to rapidly iterate on data structures, component logic, and automated edge-case handling.</li>
-          </ul>
-        </div>
-
-        <div>
-          <span>Repository: <a href="https://github.com/ThirstyCarrot/wedding-budget-planner" target="_blank" rel="noopener noreferrer">github.com/ThirstyCarrot/wedding-budget-planner</a></span>
-        </div>
-      </div>
-    </div>
-    <div class="modal-footer">
-      <button type="button" class="quiet-button" id="btnCloseProjectFooter">Close</button>
-    </div>
-  </dialog>
-<script src="../../script.js?v=about-1" defer></script>
 </body>
 </html>
