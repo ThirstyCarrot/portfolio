@@ -9,7 +9,7 @@
   <meta property="og:title" content="Field Notes | Jacob Irish">
   <meta property="og:description" content="An offline-first Android reporting workflow for Solomon Rise & Care Association, built for BYU INTEX.">
   <meta property="og:url" content="https://jacob.irish/projects/field-notes/">
-  <link rel="stylesheet" href="../../styles.css?v=profile-1">
+  <link rel="stylesheet" href="../../styles.css?v=field-notes-1">
 </head>
 <body>
 <header class="site-header">
@@ -30,9 +30,11 @@
       <p class="lede">Field reporting for Solomon Rise &amp; Care Association, even without connectivity.</p>
       <a class="button" href="#workflow">See how reports sync</a>
     </div>
-    <figure class="case-visual">
-      <img src="../../assets/field-notes-android.webp" width="864" height="788" alt="Field Notes Android preview showing staff sign-in and the online status" fetchpriority="high">
-      <figcaption>Android preview, signed out</figcaption>
+    <figure class="case-visual case-screenshot">
+      <a href="../../assets/field-notes-team-site.webp" aria-label="Open full-size screenshot of the public team homepage">
+        <img src="../../assets/field-notes-team-site.webp" width="1440" height="900" alt="Solomon Rise &amp; Care homepage with navigation for updates, businesses, and university projects" fetchpriority="high">
+      </a>
+      <figcaption><strong>Public team website.</strong> The homepage introduces Solomon Rise &amp; Care and the ways visitors can get involved.</figcaption>
     </figure>
   </section>
   <section class="project-band">
@@ -61,20 +63,36 @@
         <p>A stale revision goes to an admin, who chooses which version to keep.</p>
       </div>
     </div>
-    <figure class="conflict-example">
-      <figcaption>Fictional example: conflicting visit notes</figcaption>
-      <dl>
-        <div><dt>Already in the review queue</dt><dd>Follow-up planned for Tuesday.</dd></div>
-        <div><dt>Incoming offline edit</dt><dd>Follow-up moved to Thursday.</dd></div>
-      </dl>
-    </figure>
+    <section class="case-gallery" aria-labelledby="caseGalleryTitle">
+      <h3 id="caseGalleryTitle">Follow a sample report</h3>
+      <p>These screenshots follow the same fictional report, Demo Rainwater Tank, through a local rehearsal.</p>
+      <div class="case-gallery-grid">
+        <figure class="case-screenshot case-screenshot-phone">
+          <a href="../../assets/field-notes-offline.webp" aria-label="Open full-size screenshot of the Android offline save">
+            <img src="../../assets/field-notes-offline.webp" width="646" height="1400" alt="Field Notes on Android in airplane mode. Demo Rainwater Tank is saved on the phone and marked Waiting to sync." loading="lazy">
+          </a>
+          <figcaption><strong>Saved offline.</strong> The report stays on the phone and waits for a connection.</figcaption>
+        </figure>
+        <figure class="case-screenshot">
+          <a href="../../assets/field-notes-staff-queue.webp" aria-label="Open full-size screenshot of the staff review queue">
+            <img src="../../assets/field-notes-staff-queue.webp" width="1120" height="486" alt="The staff review queue shows Demo Rainwater Tank as Pending, with its visit notes and review controls." loading="lazy">
+          </a>
+          <figcaption><strong>Pending staff review.</strong> The staff workspace shows the submitted report and its visit notes.</figcaption>
+        </figure>
+        <figure class="case-screenshot">
+          <a href="../../assets/field-notes-conflict.webp" aria-label="Open full-size screenshot of the side-by-side conflict review">
+            <img src="../../assets/field-notes-conflict.webp" width="1120" height="388" alt="The conflict review puts the Tuesday and Thursday follow-up notes side by side and lets an admin choose which version to keep." loading="lazy">
+          </a>
+          <figcaption><strong>Two edits, one report.</strong> Staff can compare the original Tuesday follow-up with the incoming Thursday edit.</figcaption>
+        </figure>
+      </div>
+    </section>
   </section>
   <section class="contact-band">
     <div class="wrap section-space article-grid case-chapter">
       <h2>Ten reports after ten retries</h2>
       <div class="prose">
         <p>We rehearsed locally with ten synthetic reports and ten photos. After replaying each upload, staff still saw ten reports and ten attachments.</p>
-        <a href="https://intex.3-08.is404.net/" target="_blank" rel="noopener">Explore the public team site</a>
       </div>
     </div>
   </section>

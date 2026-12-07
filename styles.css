@@ -161,10 +161,13 @@ figcaption { margin-top: .6rem; }
 .workflow li { display: grid; gap: .2rem; border-bottom: 1px solid var(--line); padding-block: .8rem; }
 .workflow span { color: var(--muted); font-size: .9rem; }
 .workflow strong { font-size: clamp(1.14rem, 2.2vw, 1.42rem); font-weight: 600; }
-.conflict-example { margin-top: clamp(2.5rem, 6vw, 5rem); padding: clamp(1.25rem, 3vw, 2.5rem); background: var(--blue-wash); color: var(--ink); }
-.conflict-example figcaption { margin: 0 0 1rem; }
-.conflict-example dl { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr)); gap: var(--gap); margin: 0; }
-.conflict-example dd { margin-bottom: 0; }
+.case-gallery { margin-top: clamp(2.5rem, 6vw, 5rem); }
+.case-gallery > p { color: var(--muted); }
+.case-gallery-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2.6fr); align-items: start; gap: clamp(1.25rem, 4vw, 2.5rem); }
+.case-screenshot a { display: block; }
+.case-screenshot img { width: 100%; border: 1px solid var(--line); }
+.case-screenshot figcaption strong { color: var(--ink); }
+.case-screenshot-phone { grid-row: span 2; width: min(100%, 19rem); }
 .text-hero { padding-block: clamp(3.25rem, 7vw, 6.5rem); }
 .schema-tables { display: grid; gap: var(--gap); grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr)); margin-block: 2rem; }
 .schema-tables > div { border-block: 1px solid var(--line); padding-block: 1rem; }
@@ -177,6 +180,8 @@ figcaption { margin-top: .6rem; }
   .hero-section { grid-template: "name portrait" auto "bio bio" auto / minmax(0, 1fr) clamp(5rem, 23vw, 9rem); gap: 1.25rem 1rem; }
   .hero-section h1 { align-self: center; margin: 0; }
   .case-visual { justify-self: start; }
+  .case-gallery-grid { grid-template-columns: minmax(0, 1fr); }
+  .case-screenshot-phone { grid-row: auto; }
   .portrait { padding: .25rem; }
   .portrait img { aspect-ratio: 1; }
 }
