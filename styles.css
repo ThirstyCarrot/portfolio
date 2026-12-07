@@ -68,6 +68,10 @@ a:hover { color: var(--blue-deep); text-decoration-thickness: 2px; }
   padding-block: clamp(3.15rem, 6.3vw, 6.5rem);
 }
 .hero-section h1, .case-hero h1, .text-hero h1 { margin-bottom: .21em; }
+.hero-section { grid-template-areas: "name portrait" "bio portrait"; row-gap: 0; }
+.hero-section h1 { grid-area: name; align-self: end; }
+.hero-section #about { grid-area: bio; align-self: start; }
+.hero-section .lede { max-width: 46ch; }
 .lede { max-width: 36ch; font-size: clamp(1.1rem, 1.85vw, 1.36rem); color: var(--muted); }
 .actions { margin-top: 1.3rem; }
 .button, .quiet-button {
@@ -88,14 +92,14 @@ a:hover { color: var(--blue-deep); text-decoration-thickness: 2px; }
 .button:hover { background: var(--blue-deep); color: var(--white); }
 .quiet-button { border-color: var(--line-strong); background: var(--paper); color: var(--blue); }
 .quiet-button:hover { background: var(--blue-wash); }
-.portrait { width: min(100%, 19.5rem); justify-self: end; padding: .45rem; border: 1px solid var(--line); }
+.portrait { grid-area: portrait; width: min(100%, 19.5rem); justify-self: end; padding: .45rem; border: 1px solid var(--line); }
 .portrait img { width: 100%; aspect-ratio: 7 / 8; object-fit: cover; object-position: center 30%; }
 
 .project-band { background: var(--surface); color: var(--ink); }
 #projects { border-block: 1px solid var(--line); }
 #projects .section-space { padding-block: clamp(2.5rem, 4.2vw, 4rem); }
 #projects h2 { font-family: var(--font-body); font-size: 1.25rem; font-weight: 650; letter-spacing: -.01em; margin-bottom: 1.25rem; }
-.project-row, .profile-grid, .contact-layout, .article-grid, .workflow-layout { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--gap); }
+.project-row, .contact-layout, .article-grid, .workflow-layout { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--gap); }
 .project-row { grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); align-items: start; border-top: 1px solid var(--line-strong); padding-top: 1.6rem; }
 .featured-work {
   display: grid;
@@ -125,9 +129,6 @@ a:hover { color: var(--blue-deep); text-decoration-thickness: 2px; }
 .gallery-item img { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; object-position: top; border: 1px solid var(--line); background: var(--surface); margin-bottom: 1.25rem; }
 .gallery-item h3 { font-size: clamp(1.35rem, 2.4vw, 2rem); }
 .gallery-item p { color: var(--muted); }
-#about { border-top: 1px solid var(--line); }
-.profile-grid { grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr); }
-.profile-intro { font-size: clamp(1.25rem, 2.9vw, 2.55rem); line-height: 1.22; max-width: none; }
 .contact-band { background: var(--surface); color: var(--ink); border-block: 1px solid var(--line); }
 .contact-layout { align-items: start; }
 .contact-layout > div > .actions { margin-top: 1rem; }
@@ -172,10 +173,11 @@ figcaption { margin-top: .6rem; }
 @media (max-width: 45rem) {
   .nav-row { column-gap: .6rem; }
   .nav-row nav { order: 1; width: 100%; }
-  .hero-section, .case-hero, .project-row, .featured-work, .gallery, .profile-grid, .contact-layout, .article-grid, .workflow-layout { grid-template-columns: minmax(0, 1fr); }
-  .hero-section { gap: 1.85rem; }
-  .portrait, .case-visual { justify-self: start; }
-  .portrait { width: min(70%, 15rem); }
+  .case-hero, .project-row, .featured-work, .gallery, .contact-layout, .article-grid, .workflow-layout { grid-template-columns: minmax(0, 1fr); }
+  .hero-section { grid-template: "name portrait" auto "bio bio" auto / minmax(0, 1fr) clamp(5rem, 23vw, 9rem); gap: 1.25rem 1rem; }
+  .hero-section h1 { align-self: center; margin: 0; }
+  .case-visual { justify-self: start; }
+  .portrait { padding: .25rem; }
   .portrait img { aspect-ratio: 1; }
 }
 @media (max-width: 24rem) {

@@ -9,7 +9,7 @@
   <meta property="og:title" content="Jacob Irish | Information Systems Portfolio">
   <meta property="og:description" content="BYU Information Systems student building offline tools and data-driven applications.">
   <meta property="og:url" content="https://jacob.irish/">
-  <link rel="stylesheet" href="styles.css?v=perf-1">
+  <link rel="stylesheet" href="styles.css?v=profile-1">
 </head>
 <body>
 
@@ -20,16 +20,17 @@
     <nav aria-label="Main navigation">
       <a href="#projects">Projects</a>
       <a href="projects/field-notes/">Field Notes</a>
-      <a href="#about">About</a>
       <a href="#contact">Contact</a>
     </nav>
   </div>
 </header>
 <main id="mainContent">
   <section class="wrap hero-section" id="hero" aria-labelledby="heroTitle">
-    <div>
-      <h1 id="heroTitle">Jacob Irish</h1>
-      <p class="lede">BYU Information Systems student building offline tools and data-driven applications.</p>
+    <h1 id="heroTitle">Jacob Irish</h1>
+    <div id="about">
+      <p class="lede" id="education">I study Information Systems at BYU Marriott and expect to finish my B.S. in April 2028.</p>
+      <p>As a Student CSR at BYU OIT, I help students, faculty, and staff with account access, devices, software, and network issues.</p>
+      <p>I’m interested in data analytics and building apps that help people make decisions. For EternalPlan, my wedding budget planner, I used Supabase to store and sync budget data and Vercel to deploy the app.</p>
       <div class="actions">
         <a class="button" href="assets/jacob-irish-resume.pdf">View résumé (PDF)</a>
       </div>
@@ -37,7 +38,7 @@
     <figure class="portrait">
       <img src="assets/jacob-irish-682.webp"
            srcset="assets/jacob-irish-341.webp 341w, assets/jacob-irish-682.webp 682w"
-           sizes="(max-width: 24rem) 68vw, (max-width: 45rem) 14.5rem, 18.5rem"
+           sizes="(max-width: 45rem) clamp(5rem, 23vw, 9rem), 18.5rem"
            width="682" height="1024" alt="Jacob Irish" fetchpriority="high">
     </figure>
   </section>
@@ -118,20 +119,6 @@
         <p>A lightweight browser app for allocating funds and tracking monthly spending by category.</p>
         <a href="https://github.com/ThirstyCarrot/Expense-Tracker" target="_blank" rel="noopener" aria-label="View on GitHub (Expense Tracker)">View on GitHub</a>
       </article>
-    </div>
-  </section>
-
-  <section class="wrap profile-grid section-space" id="about" aria-labelledby="aboutTitle">
-    <div>
-      <h2 id="aboutTitle">About</h2>
-      <div id="education">
-        <p class="profile-intro">I’m pursuing a B.S. in Information Systems at BYU Marriott and expect to graduate in April 2028.</p>
-        <p>As a Student CSR at BYU OIT, I help students, faculty, and staff regain access to their accounts and troubleshoot device, software, and network issues.</p>
-      </div>
-    </div>
-    <div id="skills">
-      <h3>Tools I use</h3>
-      <p>SQL and PostgreSQL, React and Expo, Node.js and Express, Excel and Tableau.</p>
     </div>
   </section>
 
