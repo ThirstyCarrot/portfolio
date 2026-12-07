@@ -72,6 +72,7 @@ a:hover { color: var(--blue-deep); text-decoration-thickness: 2px; }
 .hero-section h1 { grid-area: name; align-self: end; }
 .hero-section #about { grid-area: bio; align-self: start; }
 .hero-section .lede { max-width: 46ch; }
+.hero-section .actions { margin: 0 0 1rem; column-gap: .65rem; }
 .lede { max-width: 36ch; font-size: clamp(1.1rem, 1.85vw, 1.36rem); color: var(--muted); }
 .actions { margin-top: 1.3rem; }
 .button, .quiet-button {
@@ -180,6 +181,7 @@ figcaption { margin-top: .6rem; }
   .portrait img { aspect-ratio: 1; }
 }
 @media (max-width: 24rem) {
+  .hero-section .actions .button { padding-inline: .45rem; }
   .form-row { grid-template-columns: minmax(0, 1fr); }
 }
 @media (prefers-reduced-motion: reduce) {
