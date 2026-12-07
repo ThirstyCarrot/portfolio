@@ -123,12 +123,6 @@ a:hover { color: var(--blue-deep); text-decoration-thickness: 2px; }
 .project-index .actions { margin-top: 1rem; }
 .project-demo video { display: block; width: 100%; height: auto; border: 1px solid var(--line-strong); background: var(--ink); }
 .project-demo figcaption { color: var(--muted); font-size: .9rem; margin-top: .6rem; }
-.gallery-caption { color: var(--muted); margin-bottom: 1.5rem; }
-.gallery { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--gap); }
-.gallery-item { border-top: 1px solid var(--line); padding-top: 1rem; }
-.gallery-item img { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; object-position: top; border: 1px solid var(--line); background: var(--surface); margin-bottom: 1.25rem; }
-.gallery-item h3 { font-size: clamp(1.35rem, 2.4vw, 2rem); }
-.gallery-item p { color: var(--muted); }
 .contact-band { background: var(--surface); color: var(--ink); border-block: 1px solid var(--line); }
 .contact-layout { align-items: start; }
 .contact-layout > div > .actions { margin-top: 1rem; }
@@ -176,7 +170,7 @@ figcaption { margin-top: .6rem; }
 @media (max-width: 45rem) {
   .nav-row { column-gap: .6rem; }
   .nav-row nav { order: 1; width: 100%; }
-  .case-hero, .project-row, .featured-work, .gallery, .contact-layout, .article-grid, .workflow-layout { grid-template-columns: minmax(0, 1fr); }
+  .case-hero, .project-row, .featured-work, .contact-layout, .article-grid, .workflow-layout { grid-template-columns: minmax(0, 1fr); }
   .hero-section { grid-template: "name portrait" auto "bio bio" auto / minmax(0, 1fr) clamp(5rem, 23vw, 9rem); gap: 1.25rem 1rem; }
   .hero-section h1 { align-self: center; margin: 0; }
   .case-visual { justify-self: start; }
